@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Notebook App</title>
+</head>
+<body>
+  <!-- 1. Hello World -->
+  <h1 id="title">Hello world</h1>
+
+  <!-- 2 & 3. Button to log and change text -->
+  <button id="my-button">Say Hello</button>
+
+  <!-- 4. Unordered list with button -->
+  <ul id="my-list"></ul>
+  <button id="add-data">Add Item</button>
+
+  <!-- 5. Textarea for custom text -->
+  <br><br>
+  <textarea id="note-input" placeholder="Type your note here..."></textarea>
+
+  <script>
+    // Task 2 & 3
+    document.getElementById("my-button").addEventListener("click", function() {
+      console.log("hello world");
+      document.getElementById("title").textContent = "Moi maailma";
+    });
+
+    // Task 4 & 5
+    document.getElementById("add-data").addEventListener("click", function() {
+      let input = document.getElementById("note-input").value.trim();
+      let li = document.createElement("li");
+      li.textContent = input || "New list item";
+      document.getElementById("my-list").appendChild(li);
+      document.getElementById("note-input").value = "";
+    });
+  </script>
+</body>
+</html>
